@@ -1,0 +1,47 @@
+[project]
+name = "binance-futures-short-strategy"
+version = "0.1.0"
+description = "Binance futures short strategy backtest and signal tooling"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "ccxt>=4.0.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "pyyaml>=6.0",
+    "loguru>=0.7.0",
+    "tqdm>=4.65.0",
+    "openpyxl>=3.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "pyright>=1.1.350",
+]
+
+[project.scripts]
+short-fetch-contracts = "short_strategy.cli.get_contracts:main"
+short-fetch-data = "short_strategy.cli.fetch_data:main"
+short-backtest = "short_strategy.cli.backtest:main"
+short-optimize = "short_strategy.cli.optimize:main"
+short-check-ready = "short_strategy.cli.check_ready_symbols:main"
+short-monitor = "short_strategy.cli.monitor_signals:main"
+
+[tool.pyright]
+pythonVersion = "3.10"
+typeCheckingMode = "basic"
+include = ["src", "tests"]
+exclude = ["data_cache", ".venv"]
+venvPath = "."
+venv = ".venv"
+
+[tool.uv]
+default-groups = ["dev"]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"

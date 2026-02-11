@@ -1,0 +1,23 @@
+strategy:
+  days_after_listing: 3
+  lookback_days: 3
+  price_percentile: 95.0
+  min_funding_rate: 0.0
+  take_profit_pct: 30.0
+  stop_loss_pct: 15.0
+  max_holding_days: 30
+
+binance:
+  default:
+    rate_limit_delay: 0.1
+    cache_dir: data_cache
+    api_key: null
+    api_secret: null
+
+logging:
+  level: INFO
+  format: "[{time}] {level}: {message}"
+  enable_file: true
+  file: logs/short_strategy.log
+  rotation: "10 MB"
+  retention: "30 days"

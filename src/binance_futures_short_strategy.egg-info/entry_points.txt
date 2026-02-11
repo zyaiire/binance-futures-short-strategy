@@ -1,0 +1,7 @@
+[console_scripts]
+short-backtest = short_strategy.cli.backtest:main
+short-check-ready = short_strategy.cli.check_ready_symbols:main
+short-fetch-contracts = short_strategy.cli.get_contracts:main
+short-fetch-data = short_strategy.cli.fetch_data:main
+short-monitor = short_strategy.cli.monitor_signals:main
+short-optimize = short_strategy.cli.optimize:main
